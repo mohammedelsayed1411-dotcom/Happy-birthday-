@@ -5,41 +5,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>هدية لهلال</title>
 <style>
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#6a11cb,#ff6fb5);font-family:Tahoma,Arial,sans-serif;padding:16px;box-sizing:border-box}
-.card{background:#fff;border-radius:20px;padding:26px;width:100%;max-width:400px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-input{width:100%;box-sizing:border-box;padding:12px;border:2px solid #ff6fb5;border-radius:12px;font-size:18px;text-align:center;margin:12px 0}
-button{width:100%;padding:12px;border:0;border-radius:12px;background:linear-gradient(90deg,#ff6fb5,#a18cff);color:#fff;font-size:18px}
-#letter{display:none;line-height:1.9;font-size:17px;text-align:right}
-#letter h2{text-align:center}
-#letter img{width:100%;border-radius:14px;margin-top:14px}
-#err{color:#d33;min-height:22px}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#1a0509;font-family:Tahoma,Arial,sans-serif;color:#f6e7c1;overflow-x:hidden}
+#lock{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.box{background:#2a0a10;border:2px solid #c9a24b;border-radius:20px;padding:28px;width:100%;max-width:380px;text-align:center}
+input{width:100%;padding:12px;border:2px solid #c9a24b;border-radius:12px;font-size:18px;text-align:center;margin:12px 0;background:#fff7e0}
+button{width:100%;padding:12px;border:0;border-radius:12px;background:linear-gradient(90deg,#c9a24b,#e8c97a);color:#4a0d17;font-size:18px;font-weight:bold}
+#err{color:#ff8a8a;min-height:22px}
+#curtain{display:none;position:fixed;inset:0;z-index:10;pointer-events:none}
+.panel{position:absolute;top:0;width:50%;height:100%;background:linear-gradient(90deg,#5a0b18,#8a1428,#5a0b18);transition:transform 2.5s ease}
+.l{left:0}.r{right:0}
+#curtain.open .l{transform:translateX(-100%)}
+#curtain.open .r{transform:translateX(100%)}
+#show{display:none;max-width:420px;margin:0 auto;padding:30px 18px 60px;text-align:center}
+.fade{opacity:0;transform:translateY(20px);transition:all 1.2s ease}
+.fade.in{opacity:1;transform:none}
+h1{color:#e8c97a;font-size:26px;direction:ltr;line-height:1.4}
+.msg{background:#2a0a10;border:1px solid #c9a24b;border-radius:16px;padding:20px;line-height:2;font-size:18px;text-align:right}
+.ph{width:100%;border-radius:16px;margin-top:18px;border:3px solid #c9a24b}
+.heart{position:fixed;bottom:-30px;font-size:22px;z-index:5;animation:up 6s linear forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-110vh);opacity:0}}
+#mb{display:none;position:fixed;top:12px;left:12px;z-index:20;width:48px;height:48px;border-radius:50%;padding:0;font-size:22px}
 </style>
 </head>
 <body>
-<div class="card">
 <div id="lock">
+<div class="box">
 <h2>استنى استنى! 🔒</h2>
 <p>إيه التاريخ المميز لينا؟</p>
 <input id="pw" placeholder="اكتب التاريخ (يوم/شهر/سنة)">
 <button onclick="check()">افتح الهدية 🎁</button>
 <p id="err"></p>
 </div>
-<div id="letter">
-<h2 dir="ltr">Special Anniversary!!! Why? Ten Years</h2>
-<p>كل سنه واحنا مع بعض يا حبيبي واشوفك دايما اشطر واحسن حد في الدنيا كلها ونقضي العمر الي جاي كلو سوا زي العمر الي فات<br>بحبك قد كل لحظه حلوه في العشر سنين♥️</p>
-<img src="photo1.jpg" alt="" onerror="this.style.display='none'">
-<img src="photo2.jpg" alt="" onerror="this.style.display='none'">
-<img src="photo3.jpg" alt="" onerror="this.style.display='none'">
 </div>
+<div id="curtain"><div class="panel l"></div><div class="panel r"></div></div>
+<audio id="au" src="music.mp3" loop></audio>
+<button id="mb" onclick="tg()">🎵</button>
+<div id="show">
+<h1 class="fade">Special Anniversary!!!<br>Why? Ten Years</h1>
+<div class="msg fade">كل سنه واحنا مع بعض يا حبيبي واشوفك دايما اشطر واحسن حد في الدنيا كلها ونقضي العمر الي جاي كلو سوا زي العمر الي فات<br>بحبك قد كل لحظه حلوه في العشر سنين♥️</div>
+<img class="ph fade" src="photo1.jpg" alt="" onerror="this.style.display='none'">
+<img class="ph fade" src="photo2.jpg" alt="" onerror="this.style.display='none'">
+<img class="ph fade" src="photo3.jpg" alt="" onerror="this.style.display='none'">
 </div>
 <script>
+var au=document.getElementById('au');
+au.addEventListener('error',function(){});
+function tg(){if(au.paused){au.play()}else{au.pause()}}
+function hearts(){
+var h=document.createElement('div');h.className='heart';h.textContent='♥';
+h.style.left=Math.random()*95+'%';h.style.color=Math.random()>.5?'#ff5a7a':'#e8c97a';
+document.body.appendChild(h);setTimeout(function(){h.remove()},6000);
+}
 function check(){
 var v=document.getElementById('pw').value.trim().replace(/[-.]/g,'/');
 if(v==='30/1/2026'||v==='30/01/2026'||v==='٣٠/١/٢٠٢٦'||v==='٣٠/٠١/٢٠٢٦'){
 document.getElementById('lock').style.display='none';
-document.getElementById('letter').style.display='block';
+var c=document.getElementById('curtain');c.style.display='block';
+var s=document.getElementById('show');s.style.display='block';
+au.play().then(function(){document.getElementById('mb').style.display='block'}).catch(function(){});
+setTimeout(function(){c.classList.add('open')},300);
+var els=s.querySelectorAll('.fade');
+els.forEach(function(e,i){setTimeout(function(){e.classList.add('in')},1800+i*1500)});
+setInterval(hearts,500);
+setTimeout(function(){c.style.display='none'},3200);
 }else{document.getElementById('err').textContent='لا مش ده 😅 جرب تاني';}
 }
-</script>
-</body>
-</html>
+  </script>
